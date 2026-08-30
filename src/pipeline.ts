@@ -6,6 +6,7 @@ import { ClassifierEngine } from './classifier/engine';
 import { AnalysisResult, FunctionChange, FunctionSignature, EnumSignature, FileDiff } from './core/types';
 import { TerminalReporter } from './reporter/terminal';
 import { GithubReporter } from './reporter/github';
+import { computeRiskFiles } from './core/risk';
 import { JsonReporter } from './reporter/json';
 import { SarifReporter } from './reporter/sarif';
 import { ReporterConfig } from './reporter/types';
@@ -111,7 +112,7 @@ export async function runPipeline(opts: PipelineOptions): Promise<number> {
     warnings: allChanges.filter(c => c.severity === 'warning'),
     apiChanges: allChanges,
     testGaps: [],
-    riskFiles: []
+    riskFiles: computeRiskFiles(allChanges)
   };
 
   // ── 4.5 Versioning: semver recommendation + changelog draft ────────────────
